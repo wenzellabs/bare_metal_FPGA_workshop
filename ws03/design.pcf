@@ -1,0 +1,15 @@
+# our 12MHz crystal
+set_io clk          35
+
+# the 3 white backside LEDs
+set_io led_index    39
+set_io led_mid      40
+set_io led_pinky    41
+
+# enable power for the RGB LEDs
+set_io led_power_on 46
+
+# SK9822 / APA102-compatible LED matrix (128 LEDs, 16x8)
+set_io led_di        4
+set_io led_ci        3
+

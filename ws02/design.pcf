@@ -1,0 +1,8 @@
+# our 12MHz crystal
+set_io clk          35
+
+# the 3 white backside LEDs
+set_io led_index    39
+set_io led_mid      40
+set_io led_pinky    41
+
