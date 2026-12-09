@@ -41,33 +41,34 @@ module design_tb;
         .led_ci(led_ci)
     );
 
-    always #40 clk = ~clk;
+    // 25.125 MHz clock: 40 ns period, so toggle every 20 ns.
+    always #20 clk = ~clk;
 
     initial begin
         $dumpfile("design_tb.vcd");
         $dumpvars(0, design_tb);
 
-        // Let the power-on delay and first LED frame pass.
-        #50_000_000_000;
+        // Let the power-on delay and first LED frame pass (2 ms).
+        #2_000_000;
 
-        // Move the cursor right.
+        // Move the cursor right. A 10 ms press is longer than 8 ms debounce.
         btn_right = 1'b0;
-        #10_000_000_000;
+        #10_000_000;
         btn_right = 1'b1;
+        #20_000_000;
 
         // Move the cursor up.
-        #50_000_000_000;
         btn_up = 1'b0;
         #10_000_000;
         btn_up = 1'b1;
+        #20_000_000;
 
         // Toggle color cycling off.
-        #50_000_000_000;
         btn_ok = 1'b0;
-        #10_000_000_000;
+        #10_000_000;
         btn_ok = 1'b1;
 
-        #200000000;
+        #20_000_000;
         $display("simulation complete");
         $finish;
     end

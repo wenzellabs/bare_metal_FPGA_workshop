@@ -42,7 +42,7 @@ wire [31:0] pixel_frame = {
 
 // Total bits:
 // 32 start + 128 * 32 LED data + 64 end
-localparam TOTAL_BITS = 4192;
+localparam TOTAL_BITS = 4_192;
 
 // Transmission state
 reg [14:0] power_wait = 0;
@@ -60,7 +60,7 @@ function stream_bit;
         if (index < 32)
             stream_bit = 1'b0;  // start frame
 
-        else if (index < 4128)
+        else if (index < 4_128)
             stream_bit = pixel[31 - ((index - 32) % 32)];
 
         else
@@ -72,7 +72,7 @@ always @(posedge clk25) begin
 
     // Wait 1 ms after enabling LED power
     if (!started) begin
-        if (power_wait == 24999) begin
+        if (power_wait == 24_999) begin
             started <= 1;
             sending <= 1;
             led_di <= stream_bit(0, pixel_frame);
@@ -90,7 +90,7 @@ always @(posedge clk25) begin
 
             // Finished one LED frame?
             if (bit_count >= 63 &&
-                bit_count < 4128 &&
+                bit_count < 4_128 &&
                 ((bit_count - 32) % 32) == 31) begin
 
                 if (x == 15) begin

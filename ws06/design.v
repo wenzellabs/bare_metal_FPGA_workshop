@@ -94,7 +94,7 @@ end
 
 // 1 ms timer
 reg [14:0] ms_count = 0;
-wire ms_tick = (ms_count == 25124);
+wire ms_tick = (ms_count == 25_124);
 
 always @(posedge clk25) begin
     if (ms_tick)
@@ -196,7 +196,7 @@ end
 // (0,0), (1,0), ... (15,0), (0,1), ... (15,7)
 
 // 32 start bits + 128 * 32 LED bits + 64 end bits
-localparam TOTAL_BITS = 4192;
+localparam TOTAL_BITS = 4_192;
 
 reg [14:0] power_wait = 0;
 reg [12:0] bit_count = 0;
@@ -211,7 +211,9 @@ reg [7:0] frame_hue = 0;
 
 // Current LED coordinates
 wire [12:0] pixel_offset = bit_count - 13'd32;
-wire [6:0] pixel_index = (bit_count - 32) >> 5;
+wire [12:0] pixel_index_wide =
+    (bit_count < 32) ? 13'd0 : (bit_count - 13'd32) >> 5;
+wire [6:0] pixel_index = pixel_index_wide[6:0];
 
 wire [3:0] pixel_x = 15 - pixel_index[6:3];
 wire [2:0] pixel_y = 7 - pixel_index[2:0];
@@ -259,7 +261,7 @@ always @(posedge clk25) begin
     // Wait 1 ms after enabling LED power
     if (!started) begin
 
-        if (power_wait == 24999) begin
+        if (power_wait == 24_999) begin
             started <= 1;
 
             frame_x <= x;
@@ -303,7 +305,7 @@ always @(posedge clk25) begin
                 // Start frame
                 led_di <= 0;
 
-            end else if (bit_count < 4128) begin
+            end else if (bit_count < 4_128) begin
 
                 // LED data
                 led_di <= pixel_frame[31 - pixel_offset[4:0]];

@@ -49,7 +49,7 @@ always @(posedge clk25) begin
 
     // Wait 1 ms after enabling LED power
     if (!started) begin
-        if (power_wait == 24999) begin
+        if (power_wait == 24_999) begin
             started <= 1;
             sending <= 1;
             led_di <= FRAME[71];
