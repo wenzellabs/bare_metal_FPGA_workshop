@@ -1,4 +1,4 @@
-module design(
+module top(
     input clk,
 
     input btn_ok,
