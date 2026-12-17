@@ -29,6 +29,9 @@ $(TOP).json: $(SOURCES)
 $(TOP).asc: $(TOP).json $(TOP).pcf
 	nextpnr-ice40 --$(DEVICE) --package $(PACKAGE) --json $< --pcf $(TOP).pcf --asc $@
 
+gui: $(TOP).json $(TOP).pcf
+	nextpnr-ice40 --$(DEVICE) --package $(PACKAGE) --json $< --pcf $(TOP).pcf --gui
+
 $(TOP).bin: $(TOP).asc
 	icepack $< $@
 

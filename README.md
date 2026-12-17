@@ -4,6 +4,7 @@ this repository accompanies a workshop on first steps into FPGAs, based on the b
 
 ## Links
 
+- (bare_metal FPGA workshop slides](https://wenzellabs.de/bare_metal_FPGA_workshop.pdf)
 - bare_metal: [GitHub](https://github.com/wenzellabs/bare_metal) ; [Codeberg](https://codeberg.org/wenzellabs/bare_metal)
 - bare_metal_bootloader: [GitHub](https://github.com/wenzellabs/bare_metal_bootloader) ; [Codeberg](https://codeberg.org/wenzellabs/bare_metal_bootloader)
 - [project information](https://wenzellabs.de/products/bare_metal.html)
